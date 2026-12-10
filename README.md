@@ -60,7 +60,7 @@ Validation from evaluate.py against a held-out answer key: TP 1000, FP 0, FN 0 (
 
 ## The mule network
 
-The 1,000 drains split two ways: 600 to one-off destinations, 400 into just 57 known mule addresses. Each mule collects from 3 to 33 different accounts in the same window. No legitimate destination is shared by more than one account, so "3+ senders to one address" is a clean network signal on its own. This is the product insight: individual account monitoring misses the network. Destination-level monitoring catches the whole ring at once.
+The 1,000 drains split two ways: 600 to one-off destinations, 400 into just 57 known mule addresses. Each mule collects from 3 or more different accounts, up to 33 in the original dataset. No legitimate destination is shared by more than one account, so "3+ senders to one address" is a clean network signal on its own. This is the product insight: individual account monitoring misses the network. Destination-level monitoring catches the whole ring at once.
 
 ## Why threshold 3
 
@@ -83,7 +83,7 @@ After any security event, first-time withdrawal destinations get a 24-hour hold 
 
 ## How to run
 
-Use Python 3.11 or newer with DuckDB installed. From the project folder, run:
+Use Python 3.11 or newer with DuckDB and pandas installed. From the project folder, run:
 
 ```text
 python gen_ato_mule.py
