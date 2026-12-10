@@ -5,15 +5,14 @@
 ## What it does
 
 ```mermaid
-flowchart TD
-    A["300k accounts, 22.7k security events, 159k withdrawals"] --> B["load_data.py loads into DuckDB"]
-    B --> C["score.py stacks 4 behavioral signals"]
-    C --> D{"Score?"}
-    D -->|"4: hits known mule address"| E["24h hold + step-up verification"]
-    D -->|"3: full behavioral chain"| E
-    D -->|"0-2: partial or none"| F["No action"]
-    E --> G["Mule network: 57 addresses absorbing 400 drains"]
-    G --> H["Monitor destinations, not just accounts"]
+%%{init: {"theme": "neutral"}}%%
+flowchart LR
+    A["Data<br/>300k accounts<br/>22.7k security events<br/>159k withdrawals"] --> B["Score<br/>4 behavioral signals"]
+    B --> C{"Score"}
+    C -->|"4"| D["Mule address<br/>24h hold + step-up"]
+    C -->|"3"| E["Fresh one-off address<br/>24h hold + step-up"]
+    C -->|"0-2"| F["No action"]
+    D --> G["Mule network<br/>57 addresses, 400 drains<br/>monitor destinations"]
 ```
 
 This project detects account-takeover-to-mule-withdrawal fraud in a synthetic crypto exchange dataset. It scores suspect withdrawals using behavioral signals; the evaluation uses a score of 3 or higher as the hold threshold.
