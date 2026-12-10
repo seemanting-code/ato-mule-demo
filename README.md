@@ -59,12 +59,15 @@ After any security event, first-time withdrawal destinations get a 24-hour hold 
 Use Python 3.11 or newer with DuckDB installed. From the project folder, run:
 
 ```text
+python gen_ato_mule.py
 python load_data.py
 python score.py
 python run_sql.py
 python query.py
 python evaluate.py
 ```
+
+`gen_ato_mule.py` generates the synthetic dataset CSV files in the `data` folder.
 
 `load_data.py` loads the three CSV files into `ato_mule.duckdb`. `score.py` builds or replaces the `scores` table and prints the score distribution.
 
