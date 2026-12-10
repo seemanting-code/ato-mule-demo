@@ -2,3 +2,5 @@ data/
 *.duckdb
 *.csv.txt
 .vscode/
+_pycache_/
+*.pyc

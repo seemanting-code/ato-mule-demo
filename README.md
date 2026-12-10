@@ -56,11 +56,12 @@ After any security event, first-time withdrawal destinations get a 24-hour hold 
 
 ## How to run
 
-Use Python 3.11 with DuckDB installed. From the project folder, run:
+Use Python 3.11 or newer with DuckDB installed. From the project folder, run:
 
 ```text
 python load_data.py
 python score.py
+python run_sql.py
 python query.py
 python evaluate.py
 ```
