@@ -1,22 +1,21 @@
-Built by Karen See.
-
 # ATO-to-Mule Withdrawal Detection
 
 300,000 accounts, 1,000 account-takeover drains hidden inside. This scoring system held all 1,000 with zero innocent users blocked.
 
 ## What it does
-mermaid
+
+```mermaid
 flowchart TD
-    A[300k accounts, 22.7k security events, 159k withdrawals] --> B[load_data.py loads into DuckDB]
-    B --> C[score.py stacks 4 behavioral signals]
-    C --> D{Score?}
-    D -->|4: hits known mule address| E[24h hold + step-up verification]
-    D -->|3: full behavioral chain| E
-    D -->|0-2: partial or none| F[No action]
-    E --> G[Mule network: 57 addresses absorbing 400 drains]
-    G --> H[Monitor destinations, not just accounts]
-    ...
-    
+    A["300k accounts, 22.7k security events, 159k withdrawals"] --> B["load_data.py loads into DuckDB"]
+    B --> C["score.py stacks 4 behavioral signals"]
+    C --> D{"Score?"}
+    D -->|"4: hits known mule address"| E["24h hold + step-up verification"]
+    D -->|"3: full behavioral chain"| E
+    D -->|"0-2: partial or none"| F["No action"]
+    E --> G["Mule network: 57 addresses absorbing 400 drains"]
+    G --> H["Monitor destinations, not just accounts"]
+```
+
 This project detects account-takeover-to-mule-withdrawal fraud in a synthetic crypto exchange dataset. It scores suspect withdrawals using behavioral signals; the evaluation uses a score of 3 or higher as the hold threshold.
 
 **Implementation note:** The included scripts load the data, build the `scores` table, and print the score distribution. They do not connect to an exchange or place live account holds. The "held" result above describes the offline evaluation of the threshold.
