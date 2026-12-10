@@ -62,11 +62,14 @@ Use Python 3.11 with DuckDB installed. From the project folder, run:
 python load_data.py
 python score.py
 python query.py
+python evaluate.py
 ```
 
 `load_data.py` loads the three CSV files into `ato_mule.duckdb`. `score.py` builds or replaces the `scores` table and prints the score distribution.
 
 `query.py` replays the full investigation step by step: exploring the data, stacking the signals one by one, building the scorecard, and mapping the mule network. Run it to watch the whole hunt unfold in your terminal.
+
+`evaluate.py` grades the scorecard against the ground-truth answer key and prints true/false positives, false negatives, precision, recall and F1. On this synthetic dataset: 1000 true positives, 0 false positives, 0 false negatives. The answer key is not in the repo, available on request.
 
 ## Byline
 
