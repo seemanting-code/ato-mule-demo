@@ -5,7 +5,6 @@ Built by Karen See.
 300,000 accounts, 1,000 account-takeover drains hidden inside. This scoring system held all 1,000 with zero innocent users blocked.
 
 ## What it does
-
 mermaid
 flowchart TD
     A[300k accounts, 22.7k security events, 159k withdrawals] --> B[load_data.py loads into DuckDB]
@@ -16,6 +15,7 @@ flowchart TD
     D -->|0-2: partial or none| F[No action]
     E --> G[Mule network: 57 addresses absorbing 400 drains]
     G --> H[Monitor destinations, not just accounts]
+    ...
     
 This project detects account-takeover-to-mule-withdrawal fraud in a synthetic crypto exchange dataset. It scores suspect withdrawals using behavioral signals; the evaluation uses a score of 3 or higher as the hold threshold.
 
