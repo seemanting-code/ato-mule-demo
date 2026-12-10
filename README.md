@@ -61,9 +61,12 @@ Use Python 3.11 with DuckDB installed. From the project folder, run:
 ```text
 python load_data.py
 python score.py
+python query.py
 ```
 
 `load_data.py` loads the three CSV files into `ato_mule.duckdb`. `score.py` builds or replaces the `scores` table and prints the score distribution.
+
+`query.py` replays the full investigation step by step: exploring the data, stacking the signals one by one, building the scorecard, and mapping the mule network. Run it to watch the whole hunt unfold in your terminal.
 
 ## Byline
 
