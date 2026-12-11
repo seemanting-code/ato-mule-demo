@@ -19,6 +19,15 @@ This project detects account-takeover-to-mule-withdrawal fraud in a synthetic cr
 
 **Implementation note:** The included scripts load the data, build the `scores` table, and print the score distribution. They do not connect to an exchange or place live account holds. The "held" result above describes the offline evaluation of the threshold.
 
+## Example investigation
+
+*Simulation — account U262063. No real account was put on hold.*
+
+- **What caught my attention?** A 2FA reset and a new-device event from the Netherlands occurred two minutes apart, while the account country is GB.
+- **Which records connect it to other activity, and why?** The account, security-event, and withdrawal records connect those events to U262063. Its $13,177.60 withdrawal was five days later; its destination appears only once, so these records don't connect it to other accounts at that address.
+- **What should a human reviewer do next?** Verify whether the account holder recognises the reset and new device. The withdrawal five days later is a reason to review the timeline, not proof of takeover.
+- **What can't the evidence tell you?** Whether the account holder was traveling or someone else controlled the device.
+
 ## The data
 
 The synthetic dataset contains three tables covering October through December 2026:
